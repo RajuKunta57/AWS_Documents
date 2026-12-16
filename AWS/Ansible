@@ -14,6 +14,7 @@ mkdir	Creates a directory
 Let's create our first Ansible inventory file,
 Run this command: => nano /opt/ansible/inventory.ini
 open and paste this ....
+
 [frontend]
 localhost ansible_connection=local
 
@@ -24,6 +25,32 @@ frontend
 course=ansible
 trainer=Sivakumar Reddy M
 duration=10 hrs
+
+check -> cat /opt/ansible/inventory.ini
+
+
+Visualize the inventory structure => Run: => ansible-inventory -i /opt/ansible/inventory.ini --graph
+
+- ansible-inventory — Ansible's inventory inspection tool.
+- -i — specifies which inventory file to read.
+- --graph — displays groups and their hosts in a tree-like structure.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
