@@ -75,6 +75,36 @@ Practical example:
 Suppose you want to install MySQL on all database servers.
 You can target the database group instead of specifying three IP addresses individually.
 
+; group of groups
+[roboshop:children]
+frontend
+backend
+database
+
+[roboshop:children] => This creates a parent group called roboshop. => The keyword :children tells Ansible that this group contains other groups.
+roboshop contains all three child groups.
+
+Suppose you want to run a task on all Roboshop application servers.
+Instead of targeting frontend, backend and database separately, you can target the parent group:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
