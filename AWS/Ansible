@@ -42,7 +42,12 @@ duration=10 hrs
 check -> cat /opt/ansible/inventory.ini
 
 
-Visualize the inventory structure => Run: => ansible-inventory -i /opt/ansible/inventory.ini --graph
+Visualize the inventory structure => Run: =>
+ansible-inventory -i /opt/ansible/inventory.ini --graph
+ansible-inventory -i /opt/ansible/inventory.ini --list
+
+--graph	Displays inventory groups in a tree
+--list	Displays inventory information in JSON format
 
 - ansible-inventory — Ansible's inventory inspection tool.
 - -i — specifies which inventory file to read.
@@ -97,6 +102,7 @@ localhost means the machine on which the command is being executed.
 In our practical environment, that's our Ubuntu EC2 instance.
 
 [frontend:vars] means the following variables belong to the frontend group.
+
 [frontend:vars]
 course=ansible
 trainer=Sivakumar Reddy M
