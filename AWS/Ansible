@@ -4,3 +4,16 @@ Install Ansible
 Update package information => apt update
 
 Install Ansible => sudo apt install -y ansible
+Your next command: => mkdir -p /opt/ansible
+mkdir	Creates a directory
+-p	Creates parent directories if needed; doesn't report an error if the directory already exists
+/opt	A standard Linux location often used for optional application software
+/ansible	The directory we are creating for our Ansible files
+
+
+Run this command: => nano /opt/ansible/inventory.ini
+
+
+
+
+
