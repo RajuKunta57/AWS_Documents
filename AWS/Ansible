@@ -203,7 +203,14 @@ Automatic startup
 Ensures Nginx is configured to start automatically when the server boots.
 
 
-
+Concept  = 	Remember this
+hosts: frontend  =  	Selects the frontend inventory group
+become: yes	 =  Enables privilege escalation (sudo)
+package  =  	Installs or removes software packages
+service = 	Manages Linux services
+state: present	=  Ensures the package is installed
+state: started	=  Ensures the service is running
+enabled: yes	=  Starts the service automatically at boot
 
 
 
