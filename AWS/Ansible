@@ -35,6 +35,20 @@ Visualize the inventory structure => Run: => ansible-inventory -i /opt/ansible/i
 - -i — specifies which inventory file to read.
 - --graph — displays groups and their hosts in a tree-like structure.
 
+@all:
+  |--@ungrouped:
+  |--@roboshop:
+  |  |--@frontend:
+  |  |  |--localhost
+
+@all: = This is Ansible's built-in parent group , Every host in the inventory belongs to all.
+@ungrouped = This is another built-in group. , It contains hosts that are not assigned to any user-defined group.
+In our inventory, localhost belongs to frontend, so ungrouped is empty.
+
+[roboshop:children]
+frontend
+The :children tells Ansible that roboshop contains other groups.
+
 
 
 
