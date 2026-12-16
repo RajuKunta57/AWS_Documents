@@ -65,6 +65,10 @@ duration=10 hrs
 check -> cat /opt/ansible/inventory.ini
 ================================================================================================================================
 
+
+
+
+
 Visualize the inventory structure => Run: =>
 ansible-inventory -i /opt/ansible/inventory.ini --graph
 ansible-inventory -i /opt/ansible/inventory.ini --list
@@ -140,13 +144,27 @@ Remember the difference:
 
 
 
+================================================================================================================================
+YAML EXECUTION
+
+================================================================================================================================
+Create the file:
+vim /opt/ansible/playbooks/debug-demo.yml
+
+PASTE 
+
+- name: demo on debug
+  hosts: local
+  connection: local
+  tasks:
+  - name: print hello world
+    ansible.builtin.debug:
+      msg: "Hello Ansible..!"
 
 
-
-
-
-
-
+EXECUTE
+ansible-playbook -i /opt/ansible/inventory.ini /opt/ansible/playbooks/debug-demo.yml
+================================================================================================================================
 
 
 
