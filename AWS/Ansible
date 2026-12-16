@@ -1,0 +1,4 @@
+Operating system	Ubuntu 26.04.1 LTS
+
+Install Ansible
+Update package information => apt update
