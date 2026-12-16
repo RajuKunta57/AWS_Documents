@@ -146,7 +146,6 @@ Remember the difference:
 
 ================================================================================================================================
 YAML EXECUTION
-
 ================================================================================================================================
 Create the file:
 vim /opt/ansible/playbooks/debug-demo.yml
@@ -183,6 +182,11 @@ install Nginx using Ansible Playbook
       state: started
       enabled: yes
 
+================================================================================================================================
+vim /opt/ansible/playbooks/nginx
+cat /opt/ansible/playbooks/nginx
+execute : ansible-playbook -i /opt/ansible/inventory.ini /opt/ansible/playbooks/nginx
+================================================================================================================================
 
 name: install nginx	 = Human-readable task name
 package  = 	Ansible module for package management
@@ -215,7 +219,7 @@ enabled: yes	=  Starts the service automatically at boot
 
 
 
-
+SHA256:XJxbngd0WDKRnXf5HKCKYVJlbQMA01Dvc/9pLhEWcM0 ubuntu@ip-172-31-45-255
 
 
 
