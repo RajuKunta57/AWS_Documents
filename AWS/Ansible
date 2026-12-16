@@ -1,5 +1,18 @@
 Operating system	Ubuntu 26.04.1 LTS
 
+
+1. What is an inventory file?
+An inventory file tells Ansible:
+- Which servers are available.
+- Which servers belong to which groups.
+- Which groups contain other groups.
+- Which variables belong to particular groups or hosts.
+Imagine your company has 10 servers. Instead of remembering all their IP addresses individually, you organize them into groups such as frontend, backend and database.
+
+That's the purpose of an inventory.
+
+
+
 Install Ansible
 Update package information => apt update
 
