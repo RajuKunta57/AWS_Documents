@@ -165,6 +165,50 @@ PASTE
 EXECUTE
 ansible-playbook -i /opt/ansible/inventory.ini /opt/ansible/playbooks/debug-demo.yml
 ================================================================================================================================
+install Nginx using Ansible Playbook
+
+
+- name: install and start nginx
+  hosts: frontend
+  become: yes # providing sudo access
+  tasks:
+  - name: install nginx
+    package:
+      name: nginx
+      state: present
+
+  - name: start nginx
+    service:
+      name: nginx
+      state: started
+      enabled: yes
+
+
+name: install nginx	 = Human-readable task name
+package  = 	Ansible module for package management
+name: nginx  =  	Name of the software package
+state: present  =  	Ensure the package is installed
+name: start nginx  = 	Task description
+service	 =  Service management module
+name: nginx	  =  Service to manage
+state: started	=  Ensure Nginx is currently running
+enabled: yes	=  Start Nginx automatically during system boot
+
+state: started
+Running now
+Ensures the Nginx service is running at the time the playbook executes.
+
+enabled: yes
+Automatic startup
+Ensures Nginx is configured to start automatically when the server boots.
+
+
+
+
+
+
+
+
 
 
 
