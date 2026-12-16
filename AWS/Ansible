@@ -220,7 +220,7 @@ enabled: yes	=  Starts the service automatically at boot
 
 
 SHA256:XJxbngd0WDKRnXf5HKCKYVJlbQMA01Dvc/9pLhEWcM0 ubuntu@ip-172-31-45-255
-
+public key --   ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF9+SXk1NfUnwVs/5Io87EHAPE4Hb+waHP2i2A3K1CDy ubuntu@ip-172-31-45-255
 
 
 
