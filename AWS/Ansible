@@ -87,14 +87,25 @@ roboshop contains all three child groups.
 Suppose you want to run a task on all Roboshop application servers.
 Instead of targeting frontend, backend and database separately, you can target the parent group:
 
+ansible roboshop -i inventory.ini -m ping  ?????
 
+[local] = group name
+localhost ????
 
+This creates a group called local.
+localhost means the machine on which the command is being executed.
+In our practical environment, that's our Ubuntu EC2 instance.
 
+[frontend:vars] means the following variables belong to the frontend group.
+[frontend:vars]
+course=ansible
+trainer=Sivakumar Reddy M
+duration=10 hrs
 
-
-
-
-
+Remember the difference:
+- [frontend] defines the group and its hosts.
+- [frontend:vars] defines variables for that group.
+- [roboshop:children] defines a parent group containing child groups.
 
 
 
