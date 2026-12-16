@@ -67,8 +67,13 @@ roboshop => Parent group
 frontend => Child group
 localhost => Actual managed host
 
-
-
+[database]
+172.12.123.45
+172.12.123.46
+172.12.123.47
+Practical example:
+Suppose you want to install MySQL on all database servers.
+You can target the database group instead of specifying three IP addresses individually.
 
 
 
