@@ -11,9 +11,19 @@ mkdir	Creates a directory
 /ansible	The directory we are creating for our Ansible files
 
 
+Let's create our first Ansible inventory file,
 Run this command: => nano /opt/ansible/inventory.ini
+open and paste this ....
+[frontend]
+localhost ansible_connection=local
 
+[roboshop:children]
+frontend
 
+[frontend:vars]
+course=ansible
+trainer=Sivakumar Reddy M
+duration=10 hrs
 
 
 
