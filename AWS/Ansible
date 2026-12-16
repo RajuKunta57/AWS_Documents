@@ -183,9 +183,9 @@ install Nginx using Ansible Playbook
       enabled: yes
 
 ================================================================================================================================
-vim /opt/ansible/playbooks/nginx
-cat /opt/ansible/playbooks/nginx
-execute : ansible-playbook -i /opt/ansible/inventory.ini /opt/ansible/playbooks/nginx
+vim /opt/ansible/playbooks/nginx.yaml
+cat /opt/ansible/playbooks/nginx.yaml
+execute : ansible-playbook -i /opt/ansible/inventory.ini /opt/ansible/playbooks/nginx.yaml
 ================================================================================================================================
 
 name: install nginx	 = Human-readable task name
