@@ -48,11 +48,11 @@ In our inventory, localhost belongs to frontend, so ungrouped is empty.
 [roboshop:children]
 frontend
 The :children tells Ansible that roboshop contains other groups.
+=>Notice that ungrouped is empty because we haven't added any host outside a group.
 
-
-
-
-
+roboshop => Parent group
+frontend => Child group
+localhost => Actual managed host
 
 
 
