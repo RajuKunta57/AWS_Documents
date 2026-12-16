@@ -63,7 +63,7 @@ trainer=Sivakumar Reddy M
 duration=10 hrs
 ====================================================================================================================================
 check -> cat /opt/ansible/inventory.ini
-
+================================================================================================================================
 
 Visualize the inventory structure => Run: =>
 ansible-inventory -i /opt/ansible/inventory.ini --graph
