@@ -227,6 +227,120 @@ public key --   ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF9+SXk1NfUnwVs/5Io87EHAPE4H
 
 
 
+1. What is vars_prompt?
+Until now, we supplied variables through:
+- Playbook (vars)
+- Separate YAML files (vars_files)
+- Inventory ([frontend:vars])
+
+With vars_prompt, Ansible asks the user to enter a value when the playbook runs.
+
+Real-time example: Suppose you want to deploy RoboShop with a particular application version. Instead of hardcoding the version, Ansible can ask you:
+
+Enter application version:
+2. Trainer-style example
+Create a playbook:
+open = vi /opt/ansible/playbooks/vars-prompt-demo.yml
+
+
+PASTE
+==============
+- name: Demo on variables from prompt
+  hosts: local
+  connection: local
+
+  vars_prompt:
+    - name: username
+      prompt: Please enter your username
+      private: false
+
+  tasks:
+    - name: Display username
+      ansible.builtin.debug:
+        msg: "Welcome {{ username }}"
+================
+
+
+Parameter	              Purpose
+vars_prompt	           Defines variables collected interactively
+name	                 Variable name
+prompt                	Message displayed to the user
+private: false	       Shows the typed input on screen
+
+
+4. Execute
+ansible-playbook -i /opt/ansible/inventory.ini /opt/ansible/playbooks/vars-prompt-demo.yml
+
+===================================================
+
+Before moving ahead, let's complete the second part of your trainer's vars_prompt example: hidden input using private: true.
+1. What is private: true?
+- private: false — displays the characters you type.
+- private: true — hides the characters while typing.
+
+For example, when collecting a password, we don't want it visible on the terminal.
+2. Update your playbook
+Open:
+vi /opt/ansible/playbooks/vars-prompt-demo.yml
+===================================================================================================================
+PASTE 
+
+- name: Demo on variables from prompt
+  hosts: local
+  connection: local
+
+  vars_prompt:
+    - name: username
+      prompt: Please enter your username
+      private: false
+
+    - name: password
+      prompt: Please enter your password
+      private: true
+
+  tasks:
+    - name: Display username
+      ansible.builtin.debug:
+        msg: "Welcome {{ username }}"
+================================================================================================================
+EXECUTE = ansible-playbook -i /opt/ansible/inventory.ini /opt/ansible/playbooks/vars-prompt-demo.yml
+O/P = IT WILL ASKS FOR USERNAME AND PASSWORD
+
+================================================================================================================
+issues
+Understand the indentation
+Both - name entries must align:
+
+wrong 
+ - name: Display username
+- name: Display password
+================================================================================================================
+correct
+ - name: Display username
+ - name: Display password
+==============================================================================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
