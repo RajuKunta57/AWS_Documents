@@ -312,7 +312,7 @@ Understand the indentation
 Both - name entries must align:
 
 wrong 
- - name: Display username
+ - name: Display username ===== alignment should be proper otherwise error will show
 - name: Display password
 ================================================================================================================
 correct
