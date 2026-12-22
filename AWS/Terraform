@@ -212,12 +212,55 @@ resource "aws_security_group" "database" {
   name = "roboshop-mongodb"
 }
 
+vpc_security_group_ids = [aws_security_group.database.id]  = to get ID
 
 Name                 	Used by	                            Purpose
 web	               Terraform	                       Identifies the EC2 resource in Terraform
 roboshop-web 	       AWS	                             EC2 Name tag
 database        	 Terraform	                      Identifies the Security Group in Terraform
 roboshop-mongodb	     AWS	                        Actual Security Group name
+
+
+Why is this useful?
+Suppose you want to attach the Security Group to EC2.
+vpc_security_group_ids = [aws_security_group.database.id]
+
+==========================================================================================================================================================
+
+resource "aws_security_group" "mongodb" {
+  name = "roboshop-mongodb"
+}
+resource "aws_security_group" "mongodb" {
+  name = "roboshop-catalogue"
+}
+Is this allowed? No. ====
+Why? Because both resources have the same Terraform address:
+aws_security_group.mongodb ====
+
+
+resource "aws_security_group" "mongodb" {
+  name = "roboshop-mongodb"
+}
+resource "aws_security_group" "catalogue" {
+  name = "roboshop-catalogue"
+}
+Now Terraform can distinguish them:
+- aws_security_group.mongodb
+- aws_security_group.catalogue
+
+NOTE : Remember: Within the same Terraform module, each resource must have a unique combination of resource type and local name.
+That's why local resource names are important.
+==========================================================================================================================================================
+
+
+
+
+
+
+
+
+
+
 
 
 
