@@ -67,6 +67,123 @@ output "course_name" {
 o/p == course_name = "DevOps"
 
 
+variable "environments" {
+  default = ["dev", "test", "prod"]
+}
+o/p  ==  output "environments" {
+  value = var.environments
+}
+
+Display an individual item:
+output "environment" {
+  value = var.environments[1]
+}
+
+
+
+Map === A map stores key-value pairs.         ============================================
+
+variable "instance_config" {
+  default = {
+    name          = "roboshop-web"
+    instance_type = "t3.micro"
+    environment   = "dev"
+  }
+}
+
+Access individual values:
+
+output "instance_type" {
+  value = var.instance_config["instance_type"]
+}
+
+output "instance_name" {
+  value = var.instance_config["name"]
+}
+
+output "environment" {
+  value = var.instance_config["environment"]
+}
+
+Expected outputs:
+instance_type = "t3.micro"
+instance_name = "roboshop-web"
+environment = "dev"
+
+
+variable "enable_monitoring" {
+  default = true
+}
+
+output "monitoring_status" {
+  value = var.enable_monitoring ? "Monitoring Enabled" : "Monitoring Disabled"
+}
+
+variable "enable_monitoring" {
+  default = false
+}
+monitoring_status = "Monitoring Disabled"
+
+==============================================================================================================================================================================
+7. Locals
+==============================================================================================================================================================================
+locals {
+  project_name = "roboshop"
+  environment  = "dev"
+}
+output "project_name" {
+  value = local.project_name
+}
+
+Variable	                                           Local
+Declared using variable                        	Declared using locals
+Access using var.                              Access using local.
+Used for input values                    	Used for reusable expressions and values
+
+
+
+
+8. Combining local values
+We can combine multiple local values using string interpolation.
+locals {
+  project_name = "roboshop"
+  environment  = "dev"
+}
+
+output "project_environment" {
+  value = "${local.project_name}-${local.environment}"
+}
+
+o/p =   project_environment = "roboshop-dev"
+
+
+
+9. Combining variables and locals
+We can also combine a variable and a local value.
+variable "environment" {
+  default = "production"
+}
+
+locals {
+  project_name = "roboshop"
+}
+
+output "project_environment" {
+  value = "${local.project_name}-${var.environment}"
+}
+
+o/p = project_environment = "roboshop-production"
+==============================================================================================================================================================================
+
+
+
+
+
+
+
+
+
+
 
 
 
