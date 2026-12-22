@@ -1,1 +1,80 @@
+1. Terraform configuration and AWS provider=====================================
+terraform {
+  required_providers {
+    aws = {
+      source = "hashicorp/aws"
+    }
+  }
+}
+
+Explanation:
+- terraform – Terraform configuration block.
+- required_providers – Specifies which provider plugins Terraform requires.
+- aws – AWS provider name.
+- source – Where Terraform downloads the provider from.
+- hashicorp/aws – Official AWS provider source.
+
+
+
+Provider configuration========================
+provider "aws" {
+  region = "ap-southeast-2"
+}
+
+
+String variable:=================
+variable "course" {
+  default = "Terraform"
+}
+
+
+Number variable:=================
+variable "duration" {
+  default = 30
+}
+
+
+Boolean variable:==================================
+variable "enable_monitoring" {
+  default = true
+}
+
+Output blocks===================
+Output blocks display selected values from Terraform configuration.
+output "course_name" {
+  value = var.course
+}
+
+output "course_duration" {
+  value = var.duration
+}
+
+Important syntax:
+Syntax                	              Meaning
+"variable ""course"""            	Declares a variable
+var.course	                       Accesses a variable
+"output ""course_name"""            	Defines an output
+value                         	Specifies what value to display
+
+
+variable "course_name" {
+  default = "DevOps"
+}
+
+output "course_name" {
+  value = var.course_name
+}
+o/p == course_name = "DevOps"
+
+
+
+
+
+
+
+
+
+
+
+
 
