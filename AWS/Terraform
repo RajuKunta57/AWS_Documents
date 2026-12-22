@@ -173,9 +173,33 @@ output "project_environment" {
 }
 
 o/p = project_environment = "roboshop-production"
+
+
+
+Remember:===============================================
+- Variable → var.environment
+- Local → local.project_name
 ==============================================================================================================================================================================
 
+10. Terraform variable override
+We can override a variable's default value through the command line without modifying main.tf.
 
+Example:
+variable "course" {
+  default = "Terraform"
+}
+
+output "course_name" {
+  value = var.course
+}
+
+
+Command:
+terraform apply -var="course=Ansible"
+
+
+Expected output:
+course_name = "Ansible"
 
 
 
