@@ -200,10 +200,24 @@ terraform apply -var="course=Ansible"
 
 Expected output:
 course_name = "Ansible"
+==========================================================================================================================================================
+
+resource "aws_instance" "web" {
+  tags = {
+    Name = "roboshop-web"
+  }
+}
+
+resource "aws_security_group" "database" {
+  name = "roboshop-mongodb"
+}
 
 
-
-
+Name                 	Used by	                            Purpose
+web	               Terraform	                       Identifies the EC2 resource in Terraform
+roboshop-web 	       AWS	                             EC2 Name tag
+database        	 Terraform	                      Identifies the Security Group in Terraform
+roboshop-mongodb	     AWS	                        Actual Security Group name
 
 
 
