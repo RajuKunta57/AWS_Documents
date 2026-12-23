@@ -326,15 +326,35 @@ output "selected_instance_type" {
 
 
 
+3. How they work together
+variables.tf
+variable "environment" 
+{
+type = string 
+}
+Declares the variable
+
+terraform.tfvars
+environment = "dev"
+Assigns the value
+
+main.tf
+var.environment
+Uses the assigned value
 
 
+- variables.tf → Declares the variables (name, type, description, validation, default).
+- terraform.tfvars → Assigns values to those declared variables.
 
+=============================================================================================================================================
+resource "aws_security_group" "mongodb" {
+  name = "mongodb"
+}
 
-
-
-
-
-
+Code	                               Meaning
+aws_security_group             	Terraform resource type
+First mongodb                  	Terraform local resource name
+"name = ""mongodb"""	          Actual AWS Security Group name
 
 
 
