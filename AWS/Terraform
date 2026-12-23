@@ -1,9 +1,8 @@
-terraform init
-terraform plan
-
-
-
-
+- terraform init → Prepare.
+- terraform validate → Check configuration syntax and consistency.
+- terraform plan → Preview changes.
+- terraform apply → Apply changes to infrastructure.
+=========================================================================================================================================================================================
 
 1. Terraform configuration and AWS provider=====================================
 terraform {
