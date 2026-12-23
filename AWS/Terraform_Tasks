@@ -1,1 +1,30 @@
 
+Assignment roadmap
+Total: 8 practical assignments
+Hands-on
+
+1. Loops and dynamic blocks
+   
+   count, for_each, dynamic, lists and maps.
+   Foundation
+2. Data sources
+   
+   Query existing AWS resources, dynamically find AMIs and use their attributes.
+3. Terraform state management
+   
+   Understand state, desired infrastructure, actual infrastructure, drift and resource recreation.
+4. Resource lifecycle
+   
+   Update vs replacement, dependencies, create_before_destroy, prevent_destroy.
+5. Remote state and collaboration
+   
+   S3 backend, state locking, versioning, permissions and team collaboration.
+6. Locals and expressions
+   
+   Reusable expressions, local naming conventions, common tags and resource names.
+7. Provisioners
+   
+   local-exec, remote-exec, file, creation and destruction provisioners.
+8. Complete Terraform project
+   
+   EC2 + Security Groups + AMI data source + Route 53 + reusable modules + multiple environments.
