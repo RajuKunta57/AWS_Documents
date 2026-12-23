@@ -252,11 +252,33 @@ NOTE : Remember: Within the same Terraform module, each resource must have a uni
 That's why local resource names are important.
 ==========================================================================================================================================================
 
+Difference between List and Map
 
+List:=================================================================================
+variable "ports" {
+  default = [22, 80, 443, 3306]
+}
 
+Access values using an index:
+var.ports[0]  # 22
+var.ports[2]  # 443
 
+Map:===========================================================================
+variable "environment" {
+  default = {
+    dev  = "t3.micro"
+    test = "t3.small"
+    prod = "t3.medium"
+  }
+}
 
+Access values using a key:
+var.environment["dev"]  # t3.micro
+var.environment["prod"] # t3.medium
 
+List	                               Map:===========================================================================
+Access using index	            Access using key
+Index starts at 0              	Access by key name
 
 
 
