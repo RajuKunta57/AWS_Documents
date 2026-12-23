@@ -1,0 +1,18 @@
+1. What is Infrastructure as Code (IaC)?
+Correct – Improve explanation
+Your answer is right. A better interview answer:
+
+Infrastructure as Code (IaC) is the practice of creating, configuring and managing infrastructure through code instead of manually creating resources through a cloud console.
+
+For example, using Terraform we can create:
+- EC2 instances
+- Security Groups
+- VPCs and subnets
+- Route tables
+- Load balancers
+Why do we use IaC?
+- Automation
+- Consistency
+- Repeatability
+- Version control
+- Faster infrastructure deployment
