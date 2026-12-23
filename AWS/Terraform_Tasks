@@ -1,30 +1,63 @@
+Week 1 – Foundation and loops
+- Monday: Terraform fundamentals and revision
+- Tuesday: Variables, tfvars and precedence
+- Wednesday: Conditions, locals and functions
+- Thursday: count, length, count.index
+- Friday: for_each, maps and lists
+- Saturday: Dynamic blocks and loop assignment
+- Sunday: Revision and interview questions
 
-Assignment roadmap
-Total: 8 practical assignments
-Hands-on
 
-1. Loops and dynamic blocks
-   
-   count, for_each, dynamic, lists and maps.
-   Foundation
-2. Data sources
-   
-   Query existing AWS resources, dynamically find AMIs and use their attributes.
-3. Terraform state management
-   
-   Understand state, desired infrastructure, actual infrastructure, drift and resource recreation.
-4. Resource lifecycle
-   
-   Update vs replacement, dependencies, create_before_destroy, prevent_destroy.
-5. Remote state and collaboration
-   
-   S3 backend, state locking, versioning, permissions and team collaboration.
-6. Locals and expressions
-   
-   Reusable expressions, local naming conventions, common tags and resource names.
-7. Provisioners
-   
-   local-exec, remote-exec, file, creation and destruction provisioners.
-8. Complete Terraform project
-   
-   EC2 + Security Groups + AMI data source + Route 53 + reusable modules + multiple environments.
+
+Week 2 – Data sources and infrastructure
+- Monday: Resource vs data source
+- Tuesday: AWS AMI data source
+- Wednesday: VPC, subnet and Security Group data sources
+- Thursday: EC2 and Security Group practical
+- Friday: Route 53 and resource references
+- Saturday: Roboshop loop-based configuration
+- Sunday: Practical test
+
+
+
+Week 3 – State and lifecycle
+- Monday: Terraform state fundamentals
+- Tuesday: State commands and state tracking
+- Wednesday: Drift detection and manual changes
+- Thursday: Update vs replacement
+- Friday: Dependencies and depends_on
+- Saturday: Lifecycle rules
+- Sunday: Troubleshooting and interview test
+
+
+
+Week 4 – Remote state and automation
+- Monday: Local vs remote state
+- Tuesday: S3 backend
+- Wednesday: Locking, versioning and security
+- Thursday: Locals and common tags
+- Friday: local-exec and remote-exec
+- Saturday: File provisioner and Ansible comparison
+- Sunday: Revision
+
+
+
+Week 5 – Environments and modules
+- Monday: Workspaces
+- Tuesday: Dev, SIT, UAT and Prod using tfvars
+- Wednesday: Separate backend configurations
+- Thursday: Modules and module structure
+- Friday: Module inputs and outputs
+- Saturday: Reusable EC2 and Security Group modules
+- Sunday: Assignment test
+
+
+
+Week 6 – Final project
+- Monday: Roboshop architecture design
+- Tuesday: EC2 and Security Groups
+- Wednesday: AMI data source and Route 53
+- Thursday: Environment configurations
+- Friday: Modules and remote state integration
+- Saturday: Complete project review and mock interview
+- Sunday: Final assessment
