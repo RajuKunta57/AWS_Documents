@@ -16,3 +16,71 @@ Why do we use IaC?
 - Repeatability
 - Version control
 - Faster infrastructure deployment
+
+
+2. Terraform vs Ansible========================================================================
+
+Terraform                               	Ansible
+Infrastructure provisioning          Configuration management
+Creates EC2 instances	                Installs software on EC2
+Creates Security Groups               	Configures Nginx
+Creates VPCs and subnets             	Deploys applications
+Manages infrastructure state          	Executes configuration tasks
+Example:
+1. Terraform creates an EC2 instance.
+2. Ansible connects to that EC2 instance.
+3. Ansible installs Java, Nginx or Docker.
+4. Ansible configures and deploys the application.
+
+
+
+3. Declarative vs imperative====================================================
+Declarative means you specify what you want. Terraform determines how to achieve it.
+
+Example:
+resource "aws_instance" "web" {
+  ami           = "ami-12345678"
+  instance_type = "t3.micro"
+}
+
+
+You declare that you want an EC2 instance with this configuration. Terraform calculates the required actions.
+
+Imperative means you specify how to do it, step by step.
+
+Example:
+1. Create an EC2 instance
+2. Attach a security group
+3. Configure the required software
+4. Start the application
+
+
+Remember:
+- Terraform is primarily declarative.
+- Ansible supports both declarative-style and imperative task execution.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
