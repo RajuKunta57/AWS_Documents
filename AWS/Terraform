@@ -357,6 +357,41 @@ First mongodb                  	Terraform local resource name
 "name = ""mongodb"""	          Actual AWS Security Group name
 
 
+=============================================================================================================================================
+
+Terraform variable flow
+
+variables.tf
+Declares variable names, types and defaults.
+
+terraform.tfvars
+Supplies actual values.
+
+Terraform configuration
+Uses var.instance_type and var.environment.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
