@@ -167,8 +167,27 @@ Code	Meaning
 aws_instance	Resource type
 mongodb	Local resource name
 aws_instance.mongodb	Terraform resource address
+===============================================================================================================================================================================================
+
+What is the main difference between these two?
+
+count = length(var.components)
+for_each = toset(var.components)
+
+count = length(var.components)
+aws_instance.roboshop[0]
+aws_instance.roboshop[1]
+
+for_each = toset(var.components)
+aws_instance.roboshop["mongodb"]
+aws_instance.roboshop["redis"]
 
 
+count                                    	                                     for_each
+Numeric identity	                                                          Named identity
+Uses count.index	                                                      Uses each.key / each.value
+Adding/removing list elements can shift indexes                 	Existing named keys retain their identity
+Good for identical or index-based resources         	           Good for named infrastructure components
 ===============================================================================================================================================================================================
 5. Terraform commands
 6. Terraform resource name vs AWS resource name
