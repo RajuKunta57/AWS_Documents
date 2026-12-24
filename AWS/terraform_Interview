@@ -194,10 +194,23 @@ What is Terraform, and why do we use it in DevOps?
 We can automate the creation and management of resources such as EC2 instances, VPCs, Security Groups and load balancers.
 ===============================================================================================================================================================================================
 
+Locals in Terraform are used to store reusable values or expressions to avoid repeating code.
+
+locals {
+  project = "roboshop"
+  env     = "dev"
+}
+
+Access them using =>
+local.project
+local.env
 
 
-
-
+Feature                    	Variable                                                 	Local
+Accept external input        	Yes                                                     	No
+Reusable                     	Yes                                                     	Yes
+Can be calculated     	Yes, through expressions in defaults where allowed	           Yes
+Override through tfvars	      Yes	                                                      No
 
 
 
