@@ -458,6 +458,45 @@ resource "aws_instance" "web" {
 }
 ===========================================================
 
+variables.tf
+variable "components" {
+  default = [
+    "mongodb",
+    "redis",
+    "mysql",
+    "catalogue",
+    "payment"
+  ]
+}
+
+ec2.tf
+resource "aws_instance" "roboshop" {
+  for_each = toset(var.components)
+
+  ami           = "ami-12345678"
+  instance_type = "t3.micro"
+
+  tags = {
+    Name = each.value
+  }
+}
+DOUBT : Why toset()?
+Because for_each accepts a map or a set of strings. Our variable is a list, so we convert it into a set.
+=================================================================================================================================================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
