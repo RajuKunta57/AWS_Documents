@@ -552,11 +552,27 @@ O/P :   resource "aws_security_group" "roboshop" {
   }
 }
 
+=================================================================================================================================================================================
 
+Interview question
+Suppose you have this:
+variable "components" {
+  default = ["mongodb", "redis", "mysql"]
+}
 
+resource "aws_instance" "roboshop" {
+  for_each = toset(var.components)
 
+  tags = {
+    Name = each.value
+  }
+}
 
-
+What are resource addresses?
+A resource address is Terraform's unique way of identifying a resource in its state file.
+aws_instance.roboshop["mongodb"]
+aws_instance.roboshop["redis"]
+aws_instance.roboshop["mysql"]
 
 
 
