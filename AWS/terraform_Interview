@@ -130,19 +130,13 @@ resource "aws_instance" "web" {
   instance_type = "t3.micro"
 }
 
-aws_instance
-Resource type
-
+aws_instance => Resource type
 It tells Terraform WHAT type of infrastructure resource to manage.
 
 In this case: EC2 instance.
 
-web
-Local resource name
-
+web => Local resource name
 This is the name YOU choose to identify this resource inside Terraform.
-
-
 
 resource "aws_instance" "mongodb" {
   # configuration
@@ -163,9 +157,9 @@ aws_instance.catalogue.id
 
 
 Remember this distinction:
-Code	Meaning
-aws_instance	Resource type
-mongodb	Local resource name
+Code	                     Meaning
+aws_instance	           Resource type
+mongodb	Local           resource name
 aws_instance.mongodb	Terraform resource address
 ===============================================================================================================================================================================================
 
@@ -188,6 +182,29 @@ Numeric identity	                                                          Named
 Uses count.index	                                                      Uses each.key / each.value
 Adding/removing list elements can shift indexes                 	Existing named keys retain their identity
 Good for identical or index-based resources         	           Good for named infrastructure components
+===============================================================================================================================================================================================
+What is Terraform, and why do we use it in DevOps?
+
+1. Terraform is an Infrastructure as Code (IaC) tool.
+2. We write configuration files to define infrastructure.
+3. It can create and manage multiple EC2 instances, Security Groups, VPCs, etc.
+4. It supports CRUD operations:
+   - Create   - Read   - Update   - Delete
+"Terraform is an Infrastructure as Code (IaC) tool developed by HashiCorp
+We can automate the creation and management of resources such as EC2 instances, VPCs, Security Groups and load balancers.
+===============================================================================================================================================================================================
+
+
+
+
+
+
+
+
+
+
+
+
 ===============================================================================================================================================================================================
 5. Terraform commands
 6. Terraform resource name vs AWS resource name
