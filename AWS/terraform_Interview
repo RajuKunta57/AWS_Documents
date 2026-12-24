@@ -1,4 +1,4 @@
-1. What is Infrastructure as Code (IaC)?
+1. What is Infrastructure as Code (IaC)?========================================================================
 Correct – Improve explanation
 Your answer is right. A better interview answer:
 
@@ -32,7 +32,7 @@ Example:
 3. Ansible installs Java, Nginx or Docker.
 4. Ansible configures and deploys the application.
 
-
+================================================================================================================================================================================================================
 
 3. Declarative vs imperative====================================================
 Declarative means you specify what you want. Terraform determines how to achieve it.
@@ -60,19 +60,98 @@ Remember:
 - Ansible supports both declarative-style and imperative task execution.
 
 
+3. Declarative vs imperative
+- Declarative: Tell Terraform what you want. Terraform decides how to create it.
+- Imperative: Tell the system how to do it, step by step.
+Example:
+- Declarative: I need one EC2 instance.
+- Imperative: Run these steps to create and configure one EC2 instance.
+Interview point: Terraform is primarily a declarative tool.
+
+Exactly! We tell Terraform what we need by writing Terraform configuration code (.tf files).
+
+resource "aws_instance" "web" {
+  ami           = "ami-12345678"
+  instance_type = "t3.micro"
+}
+- We write the Terraform code.
+- We specify what infrastructure we need.
+- Terraform reads our configuration.
+- Terraform decides how to create that infrastructure through AWS.
+
+Remember for interviews:
+Declarative = We write code specifying what we want, not the step-by-step instructions for creating it.
+
+=======================================================================================================================================================================================================
+
+4. Provider vs resource.
+1. What is a Provider?
+A Provider is a plugin that allows Terraform to communicate with an external platform or service.
+
+For example:
+- AWS provider → communicates with AWS.
+
+You want Terraform to create an EC2 instance in AWS. How does Terraform communicate with AWS?
+It needs the AWS Provider.
+
+
+What happens when you execute terraform init?
+1. Terraform reads the required provider configuration.
+2. It identifies the AWS provider.
+3. It downloads the required provider plugin.
+4. It stores the provider in the local .terraform directory.
+Note: The provider is not an EC2 instance. It is the software Terraform uses to communicate with AWS.
+
+
+provider "aws" { ======================== aws provider
+  region = "us-east-1"
+}
+
+resource "aws_security_group" "web" {   ========================  resource
+  name = "web-sg"
+}
+
+resource "aws_instance" "web" {   ========================  resource
+  ami                    = "ami-12345678"
+  instance_type          = "t3.micro"
+  vpc_security_group_ids = [aws_security_group.web.id]
+}
+
+resource "aws_s3_bucket" "demo" {   ========================  resource
+  bucket = "my-unique-demo-bucket-12345"
+}
+
+
+===============================================================================================================================================================================================
+5. Terraform commands
+6. Terraform resource name vs AWS resource name
 
 
 
 
 
+===============================================================================================================================================================================================
 
 
+Task 1 – Check your understanding
+Now let's see whether you understood the explanations. Answer these three questions in your own words.
+
+Q1. Terraform creates an EC2 instance. We need to install Nginx and deploy an application on that instance. Which tool would you use for each job, and why?
+
+Q2. In this code, identify the provider, resource type, Terraform local name and AWS Name tag.
+resource "aws_instance" "catalogue" {
+  ami           = "ami-12345678"
+  instance_type = "t3.micro"
+
+  tags = {
+    Name = "roboshop-catalogue"
+  }
+}
 
 
+Q3. What is the difference between terraform plan and terraform apply?
 
-
-
-
+================================================================================================================================================================================================
 
 
 
