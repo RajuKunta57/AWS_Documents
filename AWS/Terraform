@@ -484,6 +484,92 @@ DOUBT : Why toset()?
 Because for_each accepts a map or a set of strings. Our variable is a list, so we convert it into a set.
 =================================================================================================================================================================================
 
+Dynamic blocks in Terraform
+A dynamic block generates repeated nested blocks automatically.
+
+First, define the rules in a variable:
+
+variable "ingress_rules" {
+  default = [
+    {
+      port = 22
+      protocol = "tcp"
+      cidr = ["YOUR_IP/32"]
+    },
+    {
+      port = 80
+      protocol = "tcp"
+      cidr = ["0.0.0.0/0"]
+    },
+    {
+      port = 443
+      protocol = "tcp"
+      cidr = ["0.0.0.0/0"]
+    }
+  ]
+}
+
+Now use a dynamic block:
+
+resource "aws_security_group" "roboshop" {
+  name = "roboshop-sg"
+
+  dynamic "ingress" {
+    for_each = var.ingress_rules
+
+    content {
+      from_port   = ingress.value.port
+      to_port     = ingress.value.port
+      protocol    = ingress.value.protocol
+      cidr_blocks = ingress.value.cidr
+    }
+  }
+}
+
+
+O/P :   resource "aws_security_group" "roboshop" {
+  name = "roboshop-sg"
+
+  ingress {
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = ["YOUR_IP/32"]
+  }
+
+  ingress {
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  ingress {
+    from_port   = 443
+    to_port     = 443
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
