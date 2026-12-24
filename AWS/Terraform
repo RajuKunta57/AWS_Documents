@@ -370,16 +370,33 @@ Supplies actual values.
 Terraform configuration
 Uses var.instance_type and var.environment.
 
+==========================================================================================================================================================================================
 
+Next: Function 4 — lookup()
+The lookup() function retrieves a value from a map using its key.
 
+Example:
+variable "instance_types" {
+  default = {
+    dev  = "t3.micro"
+    test = "t3.small"
+    prod = "t3.medium"
+  }
+}
 
+output "dev_instance" {
+  value = lookup(var.instance_types, "dev", "t3.nano")
+}
 
+Expected output:
+dev_instance = "t3.micro"
 
+Syntax:
+lookup(map, key, default)
 
-
-
-
-
+- map: Map containing key-value pairs.
+- key: Key whose value you want.
+- default: Value to return if the key doesn't exist.
 
 
 
