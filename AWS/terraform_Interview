@@ -306,15 +306,42 @@ resource "aws_instance" "catalogue" {
 Q3. What is the difference between terraform plan and terraform apply?
 
 ================================================================================================================================================================================================
-"Both count and for_each can create multiple resources. However, I prefer for_each for named components because it provides stable resource identity using unique keys and avoids index-shifting problems."
+"Both , count and for_each can create multiple resources. However, I prefer for_each for named components because it provides stable resource identity using unique keys and avoids index-shifting problems."
+
+================================================================================================================================================================================================
+What is a VPC?
+VPC (Virtual Private Cloud) is a logically isolated network in AWS where we launch our resources, such as EC2 instances.
 
 
+VPC Name             	VPC ID
+roboshop-dev        	vpc-111111
+roboshop-prod	        vpc-222222
+
+You want Terraform to find the roboshop-dev VPC.
+Instead of creating another VPC, we use a VPC data source.
+
+Terraform code=========================
+data "aws_vpc" "existing" {
+  filter {
+    name   = "tag:Name"
+    values = ["roboshop-dev"]
+  }
+}
 
 
+3. Understand each line
+Code                               	Purpose
+data	                          Reads existing information
+aws_vpc	                         AWS VPC data source
+existing                       	Terraform local name
+filter                         	Searches using a condition
+tag:Name                      	Searches by VPC Name tag
+values                            	VPC name to match
 
+To retrieve the VPC ID:
+data.aws_vpc.existing.id
 
-
-
-
+Expected result (based on our example):
+vpc-111111
 
 
