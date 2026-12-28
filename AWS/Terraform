@@ -574,10 +574,15 @@ aws_instance.roboshop["mongodb"]
 aws_instance.roboshop["redis"]
 aws_instance.roboshop["mysql"]
 
+resource "aws_instance" "web" {=======================================
+  count         = 2
+  instance_type = local.instance_type
+}
 
+aws_instance.web[0]
+aws_instance.web[1]
 
-
-
+===================================================================================================================================================================================================
 
 
 
