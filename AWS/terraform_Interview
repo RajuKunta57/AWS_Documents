@@ -344,4 +344,40 @@ data.aws_vpc.existing.id
 Expected result (based on our example):
 vpc-111111
 
+================================================================================================================================================================================================
+Security Group Data Source
+A Security Group acts as a virtual firewall for AWS resources such as EC2 instances.
+
+data "aws_security_group" "existing" {
+  filter {
+    name   = "tag:Name"
+    values = ["roboshop-prod-sg"]
+  }
+}
+To retrieve its ID:
+data.aws_security_group.existing.id
+
+Data source	                   Retrieves
+aws_vpc                          	VPC ID
+aws_subnet	                   Subnet ID
+aws_security_group          	Security Group ID
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
