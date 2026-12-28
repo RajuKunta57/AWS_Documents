@@ -612,6 +612,12 @@ Imagine you want to launch an EC2 instance.
 You need an AMI ID.
 
 Instead of manually entering an AMI ID, Terraform can search for the latest Amazon Linux AMI using a data source.
+
+data "aws_instance" "existing" {
+  instance_id = "i-1234567890abcdef0"
+}    =============== To retrieve its instance ID:
+
+data.aws_instance.existing.id
 ===================================================================================================================================================================================================
 
 
