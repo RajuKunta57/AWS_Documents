@@ -306,6 +306,7 @@ resource "aws_instance" "catalogue" {
 Q3. What is the difference between terraform plan and terraform apply?
 
 ================================================================================================================================================================================================
+"Both count and for_each can create multiple resources. However, I prefer for_each for named components because it provides stable resource identity using unique keys and avoids index-shifting problems."
 
 
 
