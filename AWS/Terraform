@@ -583,18 +583,36 @@ aws_instance.web[0]
 aws_instance.web[1]
 
 ===================================================================================================================================================================================================
+1. Resource
+A resource block tells Terraform to create and manage infrastructure.
+
+resource "aws_instance" "web" {
+  ami           = "ami-123456"
+  instance_type = "t3.micro"
+}
+
+2. Data Source
+A data block tells Terraform to fetch information about an existing resource.
+
+data "aws_ami" "latest" {
+  most_recent = true
+  owners      = ["amazon"]
+}
+
+Resource                                         Data source
+Creates/manages infrastructure	              Reads existing information
+Can create, update and delete	                 Reads information
+Uses resource keyword                        	Uses data keyword
+Example: EC2 creation                        	Example: AMI lookup
 
 
+Part 2 – Real-world example
+Imagine you want to launch an EC2 instance.
 
+You need an AMI ID.
 
-
-
-
-
-
-
-
-
+Instead of manually entering an AMI ID, Terraform can search for the latest Amazon Linux AMI using a data source.
+===================================================================================================================================================================================================
 
 
 
