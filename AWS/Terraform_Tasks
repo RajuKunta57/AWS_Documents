@@ -61,3 +61,123 @@ Week 6 – Final project
 - Friday: Modules and remote state integration
 - Saturday: Complete project review and mock interview
 - Sunday: Final assessment
+
+
+
+==========================================================================================================================================================================================
+
+
+
+
+
+
+
+
+
+
+
+
+2. Define components using a map
+Create a file named terraform.tfvars:
+components = {
+  mongodb   = "t3.micro"
+  catalogue = "t3.micro"
+  cart      = "t3.micro"
+  user      = "t3.micro"
+  frontend  = "t3.micro"
+}
+
+
+Here:
+- components is a map.
+- Each key represents a Roboshop component.
+- Each value represents its EC2 instance type.
+For example:
+mongodb = "t3.micro"
+
+
+means MongoDB should use a t3.micro instance.
+3. Declare the variable
+In variables.tf:
+variable "components" {
+  default = {}
+}
+
+
+This tells Terraform that components is an input variable containing a map.
+4. Create EC2 instances using for_each
+In ec2.tf:
+resource "aws_instance" "roboshop" {
+  for_each = var.components
+
+  ami           = data.aws_ami.amazon_linux.id
+  instance_type = each.value
+
+  tags = {
+    Name = each.key
+  }
+}
+
+
+Understand these three important lines:
+Code	Meaning
+for_each = var.components	Iterate through all map entries
+each.key	Component name, e.g. mongodb
+each.value	Instance type, e.g. t3.micro
+5. What Terraform creates
+Terraform resource instances
+aws_instance.roboshop["mongodb"]
+t3.micro
+
+aws_instance.roboshop["catalogue"]
+t3.micro
+
+aws_instance.roboshop["cart"]
+t3.micro
+
+aws_instance.roboshop["user"]
+t3.micro
+
+aws_instance.roboshop["frontend"]
+t3.micro
+
+5 EC2 instances
+Illustrative result. We are only studying the configuration; no AWS resources are being created.
+Notice that we wrote only one resource block, but Terraform can manage five EC2 instances.
+Your first exercise
+Suppose your trainer asks you to add two more components:
+- payment → t3.small
+- shipping → t3.medium
+Question: Which file should you modify, and what entries should you add?
+
+Write your answer. We'll proceed one step at a time.
+==========================================================================================================================================================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
