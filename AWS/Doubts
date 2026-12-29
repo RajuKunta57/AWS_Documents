@@ -1,1 +1,24 @@
+Step 1: Retrieve existing VPC and subnet
+Create data.tf:
+data "aws_vpc" "existing" {
+  filter {
+    name   = "tag:Name"
+    values = ["roboshop-vpc"]
+  }
+}
 
+data "aws_subnet" "public" {
+  vpc_id = data.aws_vpc.existing.id
+
+  filter {
+    name   = "tag:Name"
+    values = ["roboshop-public"]
+  }
+}
+
+
+Understand the important reference
+vpc_id = data.aws_vpc.existing.id
+
+
+This tells Terraform to search for the subnet inside the VPC we retrieved.
