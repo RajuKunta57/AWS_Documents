@@ -368,9 +368,10 @@ aws_security_group          	Security Group ID
 3. Create EC2 using that Security Group ID.
 You don't need depends_on here.
 ================================================================================================================================================================================================
+- Implicit dependency: Terraform identifies the dependency automatically through resource references.
+- Explicit dependency: We manually define the dependency using depends_on.
 
-
-
+================================================================================================================================================================================================
 
 
 
