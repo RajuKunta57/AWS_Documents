@@ -153,9 +153,44 @@ Question: Which file should you modify, and what entries should you add?
 Write your answer. We'll proceed one step at a time.
 ==========================================================================================================================================================================================
 
+6. Different instance types for different components
+Suppose your company wants:
+- MongoDB → t3.small
+- Catalogue → t3.micro
+- Cart → t3.micro
+- User → t3.small
+- Frontend → t3.medium
+We don't need to change the EC2 resource block. We only update terraform.tfvars:
+components = {
+  mongodb   = "t3.small"
+  catalogue = "t3.micro"
+  cart      = "t3.micro"
+  user      = "t3.small"
+  frontend  = "t3.medium"
+}
 
 
+Terraform automatically uses the corresponding value through:
+instance_type = each.value
 
+
+7. How Terraform identifies each EC2 instance
+With for_each, Terraform creates these resource addresses:
+aws_instance.roboshop["mongodb"]
+aws_instance.roboshop["catalogue"]
+aws_instance.roboshop["cart"]
+aws_instance.roboshop["user"]
+aws_instance.roboshop["frontend"]
+
+
+Important interview point:
+
+With for_each, Terraform identifies resources using map keys. If you add another component, Terraform can create that component without changing the existing resource addresses.
+Your next question
+Suppose you add this entry to your map:
+payment = "t3.small"
+
+==========================================================================================================================================================================================
 
 
 
