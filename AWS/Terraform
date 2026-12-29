@@ -632,18 +632,50 @@ Contains subnets	                  Contains resources such as EC2
 Has an overall CIDR range         	Has its own smaller CIDR range
 Provides network isolation         	Helps organize and separate resources
 
+- Public subnet: Resources that need direct inbound access from the internet, such as a public-facing load balancer.
+- Private subnet: Backend and database resources that should not be directly accessible from the internet
+
+===================================================================================================================================================================================================
+
+What is IPv4?
+IPv4 = Internet Protocol Version 4.
+
+It is a system used to assign addresses to devices connected to a network.
+
+For example, when you launch an EC2 instance in AWS, AWS can assign it a private IPv4 address.
+
+Example:
+192.168.1.10
+Example of an IPv4 address
+192
+168
+1
+10
+
+Four numbers separated by dots.
 
 
+Three important rules
+1. IPv4 contains exactly 4 numbers.
+2. Each number must be between 0 and 255.
+3. Each number is separated by a dot (.).
+Examples of valid IPv4 addresses:
+- 10.0.0.1
+- 192.168.1.10
+- 172.16.0.5
+Invalid examples:
+- 192.168.1.300 — 300 is greater than 255.
+- 192.168.1 — only 3 numbers.
 
+Why is it called IPv4?
+There are different versions of Internet Protocol:
+- IPv4 – Internet Protocol Version 4
+- IPv6 – Internet Protocol Version 6
+For our AWS VPC and subnet lessons, we'll initially focus on IPv4.
 
+Remember: IPv4 = 4 octets × 8 bits = 32 bits.======================================================
 
-
-
-
-
-
-
-
+===================================================================================================================================================================================================
 
 
 
