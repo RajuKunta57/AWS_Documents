@@ -626,7 +626,11 @@ data.aws_ami.amazon_linux.name	        AMI name
 aws_instance.web.id	                   EC2 instance ID
 "aws_instance.web.tags[""Name""]"	         EC2 Name tag
 ===================================================================================================================================================================================================
-
+VPC	                                  Subnet
+Isolated network in AWS	            Smaller network inside a VPC
+Contains subnets	                  Contains resources such as EC2
+Has an overall CIDR range         	Has its own smaller CIDR range
+Provides network isolation         	Helps organize and separate resources
 
 
 
