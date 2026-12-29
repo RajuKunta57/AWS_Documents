@@ -619,8 +619,13 @@ data "aws_instance" "existing" {
 
 data.aws_instance.existing.id
 ===================================================================================================================================================================================================
-
-
+Remember these differences
+Attribute	                              Returns
+data.aws_ami.amazon_linux.id	          AMI ID
+data.aws_ami.amazon_linux.name	        AMI name
+aws_instance.web.id	                   EC2 instance ID
+"aws_instance.web.tags[""Name""]"	         EC2 Name tag
+===================================================================================================================================================================================================
 
 
 
