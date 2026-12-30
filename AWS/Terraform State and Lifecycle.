@@ -2,3 +2,145 @@
 
 ==> Once Engineer A finishes and releases the lock, Engineer B can try again.
 ==> Important: State locking depends on backend support. For example, the S3 backend supports locking through its use_lockfile option.
+==========================================================================================================================================================================================
+terraform state list====================================================================================================1
+o/p = aws_instance.web
+aws_instance.mongodb
+aws_security_group.web  === How many resources are currently tracked in Terraform State? == o/p is  3
+
+
+terraform state show====================================================================================================2
+Suppose you want to see the details of the MongoDB EC2 instance.
+terraform state show aws_instance.mongodb
+
+Example output:
+# aws_instance.mongodb:
+resource "aws_instance" "mongodb" {
+    id            = "i-0123456789abcdef0"
+    ami           = "ami-123456"
+    instance_type = "t3.micro"
+    private_ip    = "172.31.10.25"
+    public_ip     = "13.211.233.55"
+}
+
+
+terraform state rm====================================================================================================3
+
+4. Next command – terraform state rm
+This is an important command. Be careful with it.
+
+Suppose Terraform State contains:
+aws_instance.web
+aws_instance.mongodb
+aws_instance.catalogue
+
+
+Your company decides that Terraform should stop managing the MongoDB instance, but the actual EC2 instance must continue running in AWS.
+
+You execute:
+terraform state rm aws_instance.mongodb
+
+
+What happens?
+- MongoDB EC2 is removed from Terraform State.
+- MongoDB EC2 is NOT deleted from AWS.
+- Terraform stops tracking that EC2 instance.
+Important
+ If the resource block remains in your .tf configuration, a later plan may propose creating another EC2 instance because Terraform no longer tracks the original one.
+
+
+
+
+terraform state mv ==================================================================================================== 4
+
+
+Suppose your current Terraform resource is:
+resource "aws_instance" "web" {
+  # configuration
+}
+
+
+Its state address is:
+aws_instance.web
+
+
+Now your company wants to rename the resource from web to frontend.
+
+New configuration:
+resource "aws_instance" "frontend" {
+  # configuration
+}
+
+
+Instead of making Terraform think the old resource was removed and a new one should be created, you can move its state address:
+terraform state mv aws_instance.web aws_instance.frontend
+
+
+Result:
+- Old state address: aws_instance.web
+- New state address: aws_instance.frontend
+- Actual EC2 instance: unchanged.
+
+"terraform state mv is used to rename or move resource addresses in Terraform State without recreating the actual infrastructure."
+
+
+
+
+
+1. terraform state pull   ==================================================================================================== 5
+
+Purpose: Retrieves the current Terraform State snapshot from the configured backend and displays it in JSON format.
+
+Command:
+terraform state pull
+
+Example use case:
+
+Suppose your Terraform project manages:
+- 3 EC2 instances
+- 1 Security Group
+- 1 VPC
+- 1 Route 53 record
+When you execute terraform state pull, it displays the complete state snapshot containing information about all these tracked resources.
+
+Important points:
+- Retrieves the complete state snapshot.
+- Displays the output in JSON format.
+- Does not create, update or delete AWS resources.
+- Useful for inspecting or backing up state (save the output securely).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+==========================================================================================================================================================================================
