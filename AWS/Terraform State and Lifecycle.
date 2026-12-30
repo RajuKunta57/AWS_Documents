@@ -1,0 +1,1 @@
+"Terraform State Locking prevents multiple users or processes from modifying the same state simultaneously, helping avoid state corruption and conflicting operations."
