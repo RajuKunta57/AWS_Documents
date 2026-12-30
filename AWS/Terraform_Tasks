@@ -30,6 +30,13 @@ Week 3 – State and lifecycle
 - Sunday: Troubleshooting and interview test
 
 
+Next concept: Refresh
+Terraform can refresh its knowledge of actual AWS infrastructure during planning.
+
+Question: If someone manually changes an EC2 instance in AWS, does Terraform automatically update your .tf configuration file?
+
+
+
 
 Week 4 – Remote state and automation
 - Monday: Local vs remote state
