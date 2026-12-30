@@ -1,1 +1,4 @@
 "Terraform State Locking prevents multiple users or processes from modifying the same state simultaneously, helping avoid state corruption and conflicting operations."
+
+==> Once Engineer A finishes and releases the lock, Engineer B can try again.
+==> Important: State locking depends on backend support. For example, the S3 backend supports locking through its use_lockfile option.
