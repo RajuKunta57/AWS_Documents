@@ -135,7 +135,65 @@ terraform state push	     Upload local state to backend
 
 
 ========================================================================================================================================================================================================
+Day 3: Drift Detection and Manual Changes
+Today's topic: How Terraform detects changes made directly in the AWS Console.
+1. What is Drift Detection?
+Drift means the actual AWS infrastructure is different from what Terraform expects based on your configuration.
 
+Let's understand with an example.
+
+You created an EC2 instance using Terraform.
+
+Your ec2.tf:
+resource "aws_instance" "web" {
+  ami           = "ami-123456"
+  instance_type = "t3.micro"
+
+  tags = {
+    Name = "web-server"
+  }
+}
+
+
+Initially, AWS has:
+Property	Value
+Instance name	web-server
+Instance type	t3.micro
+Now imagine someone manually opens the AWS Console and changes the instance type:
+
+t3.micro → t3.small
+
+But your Terraform configuration still says t3.micro.
+Terraform configuration
+Expected
+t3.micro
+
+Actual AWS infrastructure
+Changed manually
+t3.small
+This difference is called Drift.
+
+
+2. How does Terraform detect drift?
+We use:
+terraform plan
+
+
+Terraform refreshes information from the provider and compares the actual infrastructure with the desired configuration.
+
+It may show an update like:
+~ resource "aws_instance" "web" {
+    ~ instance_type = "t3.small" -> "t3.micro"
+}
+
+
+Meaning:
+- ~ indicates an update.
+- Current AWS value: t3.small
+- Desired Terraform value: t3.micro
+Terraform is proposing to bring AWS back to the configuration.
+
+Important: terraform plan only shows the proposed change. It does not modify AWS.
 
 
 
