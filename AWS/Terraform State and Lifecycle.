@@ -113,12 +113,25 @@ Important points:
 
 
 
+terraform state push   ==================================================================================================== 6
+Your Terraform project manages 2 EC2 instances:
+- aws_instance.web
+- aws_instance.mongodb
+Terraform's state information is stored in an S3 backend.
 
+Now imagine someone accidentally damages or overwrites the state file in S3.
 
+You have a valid backup state file on your computer.
 
+You want to upload that backup state file back to S3.
 
+That's when terraform state push is useful.
 
+terraform state push terraform.tfstate  ===== command
 
+Command                       	What happens
+terraform state pull	     Get state from backend
+terraform state push	     Upload local state to backend
 
 
 
