@@ -410,24 +410,28 @@ Refresh means checking the actual infrastructure in AWS and updating Terraform's
 Example:
 
 Before refresh:
-Component	Instance type
-AWS	t3.medium
-State	t3.micro
-ec2.tf	t3.micro
+Component        Instance type
+AWS	             t3.medium
+State	           t3.micro
+ec2.tf           	t3.micro
+
 After refresh:
-Component	Instance type
-AWS	t3.medium
-State	t3.medium
-ec2.tf	t3.micro
+Component   	Instance type
+AWS	           t3.medium
+State         	t3.medium
+ec2.tf	         t3.micro
+
 Notice:
 - AWS is unchanged.
 - State is refreshed.
 - .tf configuration is unchanged.
+
 Important commands
-Command	Purpose
-terraform plan	Refreshes state by default and previews changes
-terraform apply	Refreshes and applies approved changes
-terraform refresh	Legacy command to refresh state only
+Command                             	Purpose
+terraform plan	            Refreshes state by default and previews changes
+terraform apply            	Refreshes and applies approved changes
+terraform refresh	           Legacy command to refresh state only
+
 Important: terraform refresh is deprecated. Prefer terraform plan for normal drift detection. You can use terraform plan -refresh-only to review state-only updates.
 
 ================================================================================================================================================================================================
