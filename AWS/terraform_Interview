@@ -373,7 +373,34 @@ You don't need depends_on here.
 
 ================================================================================================================================================================================================
 
+1. Terraform Configuration (.tf)
+Meaning: The .tf file tells Terraform what infrastructure you want.
 
+Think of it as an instruction or blueprint.
+
+For example, you want to create an EC2 instance with:
+- Instance type: t3.micro
+- AMI: Amazon Linux
+- Name: web-server
+Your ec2.tf file:
+resource "aws_instance" "web" {
+  ami           = "ami-123456"
+  instance_type = "t3.micro"
+
+  tags = {
+    Name = "web-server"
+  }
+}
+
+
+This file tells Terraform:
+
+" I want an EC2 instance with instance type t3.micro and name web-server."
+
+Important:
+- .tf contains your desired infrastructure configuration.
+- You write and modify this file.
+- Terraform does not automatically rewrite it when someone changes AWS manually.
 
 
 
